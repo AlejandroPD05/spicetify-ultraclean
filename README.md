@@ -2,12 +2,18 @@
 
 Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: superficies planas, sin degradados ni sombras, todo en blanco y negro y un Inicio que se pliega.
 
+![Inicio con todas las secciones plegadas: los accesos rápidos llenan la pantalla](capturas/inicio-plegado.png)
+
+![Inicio con una sección abierta: los accesos vuelven a una fila y la sección se despliega debajo](capturas/inicio-seccion-abierta.png)
+
+<sub>Las portadas y los nombres de las capturas son de ejemplo.</sub>
+
 ## Qué cambia
 
 - **Una sola superficie.** Los paneles (biblioteca, vista principal y panel derecho) se separan con una línea fina, sin sombras. Las cabeceras de álbumes y listas ya no se tiñen con el color de la portada.
 - **Monocromo.** Sin verde: el botón de reproducir, la barra de progreso y los enlaces van en el color del texto.
 - **Accesos rápidos como tarjetas.** Los accesos de arriba de Inicio son tarjetas verticales (portada arriba, nombre debajo) en una sola fila.
-- **Secciones plegables.** Cada sección de Inicio («Especialmente para ti», «Recientes», «Sumérgete de nuevo en tu música»…) se queda en un botón con su título. Al pulsarlo se despliega debajo; al pulsarlo otra vez se pliega. Spotify recuerda cuáles dejaste abiertas.
+- **Secciones plegables.** Cada sección de Inicio («Especialmente para ti», «Recientes», «Sumérgete de nuevo en tu música»…, también las recomendaciones patrocinadas) se queda en un botón con su título. Al pulsarlo se despliega debajo; al pulsarlo otra vez se pliega. Spotify recuerda cuáles dejaste abiertas.
 - **Inicio sin huecos.** Con todas las secciones plegadas, las tarjetas de acceso rápido crecen hasta llenar la pantalla y se colocan solas en 1, 2 o 3 filas según el tamaño de la ventana.
 - **Detalles.** Tarjetas sin fondo, barras de desplazamiento finas, y menús y buscador con borde fino.
 
@@ -100,6 +106,7 @@ Spotify cambia a menudo los nombres de las clases de su HTML, así que tras una 
 | `color.ini` | Las tres paletas. |
 | `user.css` | Estilos: colores de Spotify, paneles, tarjetas e Inicio. |
 | `theme.js` | Pliega las secciones de Inicio en botones y calcula el tamaño de las tarjetas. |
+| `capturas/` | Las imágenes de este README. |
 
 ## Licencia
 

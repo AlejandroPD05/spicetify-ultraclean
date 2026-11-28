@@ -239,8 +239,7 @@
 }
 
 /* Secciones plegadas: una fila de botones; cada uno abre o cierra la suya */
-.main-gridContainer-homepageContent > section[data-testid='component-shelf']:not([data-uc-open]),
-.main-gridContainer-homepageContent > section[data-shelf]:not([data-uc-open]) {
+.main-gridContainer-homepageContent > section:not(.view-homeShortcutsGrid-shortcuts):not([data-uc-open]) {
   display: none !important;
 }
 

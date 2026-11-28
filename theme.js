@@ -2,8 +2,8 @@
 // Al pulsarlo se despliega debajo; al pulsarlo otra vez se pliega. Se recuerda qué secciones estaban abiertas.
 (function ultraClean() {
   const KEY = 'ultraclean.home.open';
-  // Todas las secciones de Inicio menos los accesos rápidos: estanterías y el muro de vistas previas.
-  const SHELF = 'section[data-testid="component-shelf"], section[data-shelf]';
+  // Todas las secciones de Inicio menos los accesos rápidos: estanterías, anuncios y el muro de vistas previas.
+  const SHORTCUTS = 'view-homeShortcutsGrid-shortcuts';
   let open = new Set();
   try {
     open = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
@@ -15,7 +15,11 @@
     // El título es el h2; el texto pequeño de encima solo se añade si forma frase con él («Más como » + artista).
     const h = shelf.querySelector('h2[data-encore-id="listRowTitle"]');
     const pre = shelf.querySelector('p[data-encore-id="listRowTitle"]');
-    if (!h) return (shelf.getAttribute('aria-label') || '').trim() || 'Vistas previas';
+    if (!h) {
+      if (shelf.dataset.shelf === 'shelf') return 'Vistas previas';
+      const any = shelf.querySelector('h2');
+      return ((any && any.textContent) || shelf.getAttribute('aria-label') || 'Sección').trim();
+    }
     const lead = pre && /\s$/.test(pre.textContent) ? pre.textContent : '';
     return (lead + h.textContent).trim();
   };
@@ -23,7 +27,7 @@
   function sync() {
     const content = document.querySelector('.main-gridContainer-homepageContent');
     if (!content) return;
-    const shelves = [...content.querySelectorAll(':scope > section')].filter((s) => s.matches(SHELF));
+    const shelves = [...content.querySelectorAll(':scope > section')].filter((s) => !s.classList.contains(SHORTCUTS));
     if (!shelves.length) return;
 
     let bar = content.querySelector(':scope > .uc-shelfbar');
