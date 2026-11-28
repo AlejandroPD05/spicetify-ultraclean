@@ -1,6 +1,6 @@
 # UltraClean
 
-Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: superficies planas, sin degradados ni sombras, todo en blanco y negro y un Inicio que se pliega.
+Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: superficies planas, sin degradados ni sombras, un solo color de acento y un Inicio que se pliega.
 
 ![Inicio con todas las secciones plegadas: los accesos rápidos llenan la pantalla](capturas/inicio-plegado.png)
 
@@ -11,7 +11,7 @@ Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: sup
 ## Qué cambia
 
 - **Una sola superficie.** Los paneles (biblioteca, vista principal y panel derecho) se separan con una línea fina, sin sombras. Las cabeceras de álbumes y listas ya no se tiñen con el color de la portada.
-- **Monocromo.** Sin verde: el botón de reproducir, la barra de progreso y los enlaces van en el color del texto.
+- **Un solo acento.** Sin el verde de Spotify. En las paletas monocromas, el botón de reproducir, las barras de progreso y volumen y la sección abierta van en el color del texto; en las demás, en el color de acento de la paleta.
 - **Accesos rápidos como tarjetas.** Los accesos de arriba de Inicio son tarjetas verticales (portada arriba, nombre debajo) en una sola fila.
 - **Secciones plegables.** Cada sección de Inicio («Especialmente para ti», «Recientes», «Sumérgete de nuevo en tu música»…, también las recomendaciones patrocinadas) se queda en un botón con su título. Al pulsarlo se despliega debajo; al pulsarlo otra vez se pliega. Spotify recuerda cuáles dejaste abiertas.
 - **Inicio sin huecos.** Con todas las secciones plegadas, las tarjetas de acceso rápido crecen hasta llenar la pantalla y se colocan solas en 1, 2 o 3 filas según el tamaño de la ventana.
@@ -19,11 +19,17 @@ Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: sup
 
 ## Paletas
 
-| Paleta | Cómo es |
+Diez paletas: tres monocromas, cinco oscuras con un color de acento y dos claras. Todas cumplen el contraste AA de WCAG para el texto.
+
+| | |
 | --- | --- |
-| `Oscuro` | Casi negro con texto gris claro. La de por defecto. |
-| `Grafito` | Gris muy oscuro, algo más suave. |
-| `Claro` | Fondo blanco. Spotify está hecho para modo oscuro, así que algún icono o texto puede quedar mal. |
+| **`Oscuro`** · casi negro, monocromo. La de por defecto.<br>![Oscuro](capturas/paletas/oscuro.jpg) | **`Grafito`** · gris muy oscuro, monocromo.<br>![Grafito](capturas/paletas/grafito.jpg) |
+| **`Medianoche`** · azul noche con acento azul claro.<br>![Medianoche](capturas/paletas/medianoche.jpg) | **`Pizarra`** · gris azulado con acento celeste.<br>![Pizarra](capturas/paletas/pizarra.jpg) |
+| **`Bosque`** · verde casi negro con acento verde menta.<br>![Bosque](capturas/paletas/bosque.jpg) | **`Lavanda`** · violeta casi negro con acento lavanda.<br>![Lavanda](capturas/paletas/lavanda.jpg) |
+| **`Vino`** · granate casi negro con acento rosa.<br>![Vino](capturas/paletas/vino.jpg) | **`Ambar`** · marrón casi negro con acento ámbar.<br>![Ambar](capturas/paletas/ambar.jpg) |
+| **`Claro`** · blanco, monocromo.<br>![Claro](capturas/paletas/claro.jpg) | **`Papel`** · crema cálido, monocromo.<br>![Papel](capturas/paletas/papel.jpg) |
+
+Spotify está hecho para modo oscuro, así que en `Claro` y `Papel` algún icono o texto puede quedar mal.
 
 ## Requisitos
 
@@ -79,7 +85,7 @@ spicetify config color_scheme Grafito
 spicetify apply
 ```
 
-Cambia `Grafito` por `Oscuro` o `Claro`.
+Cambia `Grafito` por cualquiera de las paletas de arriba, escrita igual (`Ambar`, sin tilde). Desde el Marketplace se elige en la propia ficha del tema.
 
 ## Actualizar
 
@@ -109,7 +115,7 @@ Spotify cambia a menudo los nombres de las clases de su HTML, así que tras una 
 
 | Archivo | Qué hace |
 | --- | --- |
-| `color.ini` | Las tres paletas. |
+| `color.ini` | Las diez paletas. |
 | `user.css` | Estilos: colores de Spotify, paneles, tarjetas e Inicio. |
 | `theme.js` | Pliega las secciones de Inicio en botones y calcula el tamaño de las tarjetas. |
 | `capturas/` | Las imágenes de este README. |

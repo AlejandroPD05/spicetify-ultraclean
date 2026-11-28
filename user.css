@@ -174,6 +174,11 @@
   transition: background-color 150ms ease;
 }
 
+.view-homeShortcutsGrid-shortcut,
+.view-homeShortcutsGrid-shortcut * {
+  box-shadow: none !important;
+}
+
 .view-homeShortcutsGrid-shortcut:hover {
   background: var(--spice-highlight) !important;
 }
@@ -273,7 +278,7 @@
 }
 
 .uc-shelfbar__button[aria-pressed='true'] {
-  background: var(--spice-text);
+  background: var(--spice-button);
   color: var(--spice-main);
   box-shadow: none;
 }
@@ -299,4 +304,24 @@
 
 .view-homeShortcutsGrid-shortcuts:has([data-uc-fill]) + .uc-shelfbar {
   justify-content: center;
+}
+
+/* El acento de la paleta en el reproductor: botón de reproducir y barras de progreso y volumen */
+[data-testid='control-button-playpause'] > span {
+  background-color: var(--spice-button) !important;
+  color: var(--spice-main) !important;
+}
+
+[data-testid='control-button-playpause']:hover > span {
+  background-color: var(--spice-button-active) !important;
+}
+
+.playback-bar .x-progressBar-fillColor,
+.volume-bar .x-progressBar-fillColor {
+  background-color: var(--spice-button) !important;
+}
+
+.playback-bar .progress-bar__slider,
+.volume-bar .progress-bar__slider {
+  background-color: var(--spice-button-active) !important;
 }

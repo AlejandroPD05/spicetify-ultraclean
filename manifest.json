@@ -1,6 +1,6 @@
 {
   "name": "UltraClean",
-  "description": "Monocromo y plano, sin degradados ni sombras. Inicio plegable: cada sección queda en un botón y los accesos rápidos llenan la pantalla.",
+  "description": "Plano, sin degradados ni sombras, con 10 paletas de un solo acento. Inicio plegable: cada sección queda en un botón y los accesos rápidos llenan la pantalla.",
   "preview": "capturas/inicio-plegado.png",
   "readme": "README.md",
   "usercss": "user.css",
