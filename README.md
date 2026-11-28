@@ -33,6 +33,12 @@ Tema para [Spicetify](https://spicetify.app) que deja Spotify en lo mínimo: sup
 
 ## Instalación
 
+### Desde el Marketplace
+
+Si tienes el [Marketplace de Spicetify](https://github.com/spicetify/marketplace), busca **UltraClean** en la pestaña **Temas** y pulsa **Instalar**. La paleta se elige desde el propio Marketplace.
+
+### A mano
+
 El tema tiene que quedar en una carpeta llamada `UltraClean` dentro de la carpeta de temas de Spicetify. Para ver dónde está esa carpeta:
 
 ```sh
@@ -41,7 +47,7 @@ spicetify path userdata
 
 Los temas van en su subcarpeta `Themes`.
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/AlejandroPD05/spicetify-ultraclean "$(spicetify path userdata)\Themes\UltraClean"
@@ -49,7 +55,7 @@ spicetify config current_theme UltraClean color_scheme Oscuro inject_css 1 repla
 spicetify apply
 ```
 
-### macOS y Linux
+#### macOS y Linux
 
 ```sh
 git clone https://github.com/AlejandroPD05/spicetify-ultraclean "$(spicetify path userdata)/Themes/UltraClean"
@@ -57,7 +63,7 @@ spicetify config current_theme UltraClean color_scheme Oscuro inject_css 1 repla
 spicetify apply
 ```
 
-### Sin git
+#### Sin git
 
 1. Descarga el ZIP desde **Code → Download ZIP**.
 2. Descomprímelo y renombra la carpeta a `UltraClean`.
@@ -107,6 +113,7 @@ Spotify cambia a menudo los nombres de las clases de su HTML, así que tras una 
 | `user.css` | Estilos: colores de Spotify, paneles, tarjetas e Inicio. |
 | `theme.js` | Pliega las secciones de Inicio en botones y calcula el tamaño de las tarjetas. |
 | `capturas/` | Las imágenes de este README. |
+| `manifest.json` | La ficha del tema para el Marketplace. |
 
 ## Licencia
 

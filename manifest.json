@@ -1,0 +1,11 @@
+{
+  "name": "UltraClean",
+  "description": "Monocromo y plano, sin degradados ni sombras. Inicio plegable: cada sección queda en un botón y los accesos rápidos llenan la pantalla.",
+  "preview": "capturas/inicio-plegado.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://alejandropd05.github.io/spicetify-ultraclean/theme.js"],
+  "authors": [{ "name": "AlejandroPD05", "url": "https://github.com/AlejandroPD05" }],
+  "tags": ["minimal", "dark", "light", "clean"]
+}
