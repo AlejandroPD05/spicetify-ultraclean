@@ -1,0 +1,303 @@
+/* UltraClean: superficies planas, una línea fina entre paneles, sin degradados ni sombras. */
+
+:root {
+  --uc-radius: 10px;
+  --uc-line: rgba(var(--spice-rgb-text), 0.08);
+  --uc-hover: rgba(var(--spice-rgb-text), 0.05);
+  --uc-press: rgba(var(--spice-rgb-text), 0.09);
+}
+
+/* Colores de Spotify (Encore) a partir de la paleta */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set,
+.encore-dark-theme .encore-muted-accent-set,
+.encore-dark-theme .encore-inverted-dark-set {
+  --background-base: var(--spice-main);
+  --background-highlight: var(--spice-highlight);
+  --background-press: var(--spice-highlight-elevated);
+  --background-elevated-base: var(--spice-main-elevated);
+  --background-elevated-highlight: var(--spice-highlight-elevated);
+  --background-elevated-press: var(--spice-highlight-elevated);
+  --background-tinted-base: var(--uc-hover);
+  --background-tinted-highlight: var(--uc-press);
+  --background-tinted-press: var(--uc-press);
+  --text-base: var(--spice-text);
+  --text-subdued: var(--spice-subtext);
+  --text-bright-accent: var(--spice-text);
+  --essential-base: var(--spice-text);
+  --essential-subdued: var(--spice-button-disabled);
+  --essential-bright-accent: var(--spice-button);
+  --decorative-base: var(--spice-text);
+  --decorative-subdued: var(--uc-line);
+}
+
+/* El acento verde pasa a ser el color del texto: botón de reproducir y similares */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: var(--spice-button);
+  --background-highlight: var(--spice-button-active);
+  --background-press: var(--spice-button-active);
+  --text-base: var(--spice-main);
+  --essential-base: var(--spice-main);
+}
+
+/* Una sola superficie; los paneles se separan con una línea fina */
+.Root__top-container {
+  background-color: var(--spice-main) !important;
+}
+
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar {
+  border-radius: var(--uc-radius);
+  outline: 1px solid var(--uc-line);
+  outline-offset: -1px;
+}
+
+.Root__now-playing-bar {
+  background-color: var(--spice-player) !important;
+}
+
+/* Fuera los degradados que Spotify saca de la portada */
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.main-home-homeHeader,
+.main-rootlist-rootlistDividerGradient {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+.main-topBar-background,
+.main-topBar-overlay {
+  background: var(--spice-main) !important;
+}
+
+/* Tarjetas planas: sin fondo ni sombra, solo un tono al pasar por encima */
+.main-card-card {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-card-card:hover {
+  background: var(--uc-hover) !important;
+}
+
+.main-cardImage-imageWrapper,
+.main-cardImage-image {
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+.main-entityHeader-image,
+.main-coverSlotCollapsed-container .cover-art-image {
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+/* Lista de canciones */
+.main-trackList-trackListRow:hover {
+  background-color: var(--uc-hover);
+}
+
+.main-trackList-trackListRow.main-trackList-selected,
+.main-trackList-trackListRow[aria-selected='true'] {
+  background-color: var(--uc-press);
+}
+
+.main-trackList-trackListHeader {
+  border-bottom: 1px solid var(--uc-line);
+}
+
+/* Menús y ventanas emergentes con borde fino en vez de sombra */
+.main-contextMenu-menu,
+.main-popover-popover {
+  background-color: var(--spice-main-elevated) !important;
+  box-shadow: none !important;
+  outline: 1px solid var(--uc-line);
+}
+
+/* Barras de desplazamiento finas */
+.os-scrollbar-handle {
+  background: rgba(var(--spice-rgb-text), 0.15) !important;
+  border-radius: 99px !important;
+}
+
+.os-scrollbar-handle:hover {
+  background: rgba(var(--spice-rgb-text), 0.3) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--spice-rgb-text), 0.15);
+  border-radius: 99px;
+}
+
+/* Campo de búsqueda */
+.x-searchInput-searchInputInput {
+  background-color: var(--spice-main-elevated) !important;
+  box-shadow: inset 0 0 0 1px var(--uc-line) !important;
+}
+
+/* ---------- Inicio ---------- */
+
+/* Accesos rápidos: tarjetas verticales en una sola fila que se desplaza */
+.view-homeShortcutsGrid-grid {
+  display: grid !important;
+  grid-template-columns: none !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(140px, 1fr) !important;
+  grid-template-rows: auto !important;
+  grid-auto-rows: auto !important;
+  height: auto !important;
+  gap: 12px !important;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.view-homeShortcutsGrid-shortcuts {
+  height: auto !important;
+}
+
+.view-homeShortcutsGrid-shortcut {
+  container-type: inline-size !important;
+  height: auto !important;
+  border-radius: var(--uc-radius) !important;
+  background: var(--spice-main-elevated) !important;
+  outline: 1px solid var(--uc-line);
+  outline-offset: -1px;
+  overflow: hidden;
+  transition: background-color 150ms ease;
+}
+
+.view-homeShortcutsGrid-shortcut:hover {
+  background: var(--spice-highlight) !important;
+}
+
+.view-homeShortcutsGrid-draggable {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  height: auto !important;
+  padding: 10px;
+  gap: 10px;
+}
+
+.view-homeShortcutsGrid-imageHolder,
+.view-homeShortcutsGrid-imageContainer,
+.view-homeShortcutsGrid-imageWrapper {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  flex: none !important;
+}
+
+.view-homeShortcutsGrid-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.view-homeShortcutsGrid-main {
+  position: relative;
+  min-height: 36px;
+  padding: 0 !important;
+}
+
+.view-homeShortcutsGrid-content,
+.view-homeShortcutsGrid-nameWrapper {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.view-homeShortcutsGrid-name {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  font-size: 0.875rem !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* El botón de reproducir flota sobre la portada */
+.view-homeShortcutsGrid-trailingOverlay {
+  position: absolute !important;
+  right: 6px;
+  bottom: calc(100% + 18px);
+}
+
+.view-homeShortcutsGrid-shortcutLink {
+  background: none !important;
+}
+
+/* Secciones plegadas: una fila de botones; cada uno abre o cierra la suya */
+.main-gridContainer-homepageContent > section[data-testid='component-shelf']:not([data-uc-open]),
+.main-gridContainer-homepageContent > section[data-shelf]:not([data-uc-open]) {
+  display: none !important;
+}
+
+.uc-shelfbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.uc-shelfbar__button {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--spice-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(var(--spice-rgb-text), 0.18);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.uc-shelfbar__button:hover {
+  background: var(--uc-hover);
+}
+
+.uc-shelfbar__button[aria-pressed='true'] {
+  background: var(--spice-text);
+  color: var(--spice-main);
+  box-shadow: none;
+}
+
+.uc-shelfbar__button:focus-visible {
+  outline: 2px solid var(--spice-text);
+  outline-offset: 2px;
+}
+
+/* Con todas las secciones plegadas, las tarjetas crecen; theme.js calcula columnas y tamaño */
+.view-homeShortcutsGrid-grid[data-uc-fill] {
+  grid-auto-flow: row !important;
+  grid-template-columns: repeat(var(--uc-cols), var(--uc-card)) !important;
+  grid-auto-columns: auto !important;
+  justify-content: center;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.view-homeShortcutsGrid-grid[data-uc-fill] .view-homeShortcutsGrid-name {
+  font-size: 1rem !important;
+}
+
+.view-homeShortcutsGrid-shortcuts:has([data-uc-fill]) + .uc-shelfbar {
+  justify-content: center;
+}
